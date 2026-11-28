@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
 
 namespace InterpreterCommand.Classes
 {
@@ -18,9 +13,9 @@ namespace InterpreterCommand.Classes
         /// <param name="TextCommand">Читаемая команда</param>
         public static string[] ReadParametersCommand(string TextCommand)
         {
-            string[] Parameters = []; // command
             if (TextCommand.Contains('*')) // command * param1, param2, param3 ...
             {
+                string[] Parameters = []; // command
                 Match Name = RegexNameCommand().Match(TextCommand);
                 string ParametersString = ClearAnyOneReplySymbol(TextCommand[(Name.Length + 1)..], ' ');
                 if (RegexAnyOneSymbolParameter().Count(ParametersString) == 0) return Parameters;
@@ -35,8 +30,9 @@ namespace InterpreterCommand.Classes
                     Parameters[i] = Parameters[i].Replace("%,", ",");
                     Parameters[i] = Parameters[i].Replace("%%", "%");
                 }
+                return Parameters;
             }
-            return Parameters;
+            else return [];
         }
 
         /// <summary>

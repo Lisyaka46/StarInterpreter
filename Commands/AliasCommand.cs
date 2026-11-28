@@ -1,7 +1,7 @@
-﻿using Interpreter.Classes;
-using Interpreter.Interfaces;
+﻿using Interpreter.Commands.Base;
+using Interpreter.Enums;
+using Interpreter.Interfaices;
 using InterpreterCommand.Classes;
-using InterpreterCommand.Commands;
 using InterpreterCommand.Interfaices;
 
 namespace Interpreter.Commands
@@ -9,74 +9,78 @@ namespace Interpreter.Commands
     /// <summary>
     /// Класс алиаса команды<br/>
     /// <see href="TCommand" cref=" Тип хранящейся команды в алиасе"/><br/>
-    /// <see href="TViewer" cref=" Тип визуализационного объекта команды"/>
+    /// <see href="TViewer" cref=" Тип визуального объекта команды"/>
     /// </summary>
-    public class AliasCommand<TCommand, TViewer> : CommandOPER<TViewer> where TCommand : CommandOPER<TViewer> where TViewer : ICommandViewer
+    public sealed class AliasCommand<TCommand, TViewer> : BaseCommand<TViewer>
+        where TCommand : ICommand<TViewer>
+        where TViewer : ICommandViewer
     {
-        /// <summary>
-        /// Команда которую выполняет алиас
-        /// </summary>
-        public string NameCommand { get; private set; }
-
         /// <summary>
         /// Параметры записанные в команду
         /// </summary>
-        public string[] ParametersCommand { get; private set; }
+        private readonly object[] ParametersCommand;
 
         /// <summary>
-        /// Команда к которой ссылается алиас
+        /// Команда на которую ссылается алиас
         /// </summary>
-        public TCommand? SourceCommand { get; private set; }
+        internal TCommand MagniteCommand { get; private set; }
+
+        ///// <summary>
+        ///// Уровень доступа к команде
+        ///// </summary>
+        //internal override EnumCommandLevel Level => MagniteCommand.Level;
 
         /// <summary>
-        /// Инициализация алиаса
+        /// Инициализировать объект алиаса, с привязкой к конкретной команде
         /// </summary>
-        /// <param name="Name">Имя команды</param>
-        /// <param name="Command">Строка команды выполнения</param>
-        /// <param name="Description">Описание алиаса</param>
-        /// <param name="Magnite">Команда привязки</param>
-        public AliasCommand(string Name, string Command, string Description, TCommand? Magnite)
+        /// <param name="SourceName">Имя команды</param>
+        /// <param name="PatternCommand">Исполняемая строка команды</param>
+        /// <param name="SourceMagniteCommand">Команда, на которую ссылается алиас</param>
+        /// <param name="SourceLevel">Уровень доступа к команде</param>
+        /// <param name="SourceDescription">Описание команды</param>
+        public AliasCommand(string SourceName, string PatternCommand, TCommand SourceMagniteCommand, string? SourceDescription = null) :
+            base(CommandData.InicializeFromAlias(SourceName, PatternCommand, SourceMagniteCommand, out object[] WritedParameters, SourceDescription),
+                SourceMagniteCommand.Execute)
         {
-            this.Name = Name;
-            NameCommand = COMInterpreterBase.ReadNameCommand(Command);
-            ParametersCommand = COMInterpreterBase.ReadParametersCommand(Command);
-            this.Description = Description;
-            SourceCommand = Magnite;
-            ChangeAbsolutlyParam(Magnite);
+            if (!COMInterpreterBase.ReadNameCommand(PatternCommand).Equals(SourceMagniteCommand.Data.Name))
+                throw new ArgumentException("Имена считываемой строки команды и передоваемой ссылки на команду, не совпадают");
+            Level = SourceMagniteCommand.Level;
+            MagniteCommand = SourceMagniteCommand;
+            ParametersCommand = WritedParameters;
         }
 
-        /// <summary>
-        /// Изменить команду на которую ссылается алиас
-        /// </summary>
-        /// <param name="TextCommand">Текст новой ссылки на команду</param>
-        /// <returns></returns>
-        public CommandStateResult ChangeSourceCommand(TCommand? Command, string TextCommand, string? description)
-        {
-            string name = COMInterpreterBase.ReadNameCommand(TextCommand);
-            if (Command == null) return CommandStateResult.FaledCommand(name);
-            NameCommand = name;
-            SourceCommand = Command;
-            ParametersCommand = COMInterpreterBase.ReadParametersCommand(TextCommand);
-            ChangeAbsolutlyParam(Command);
-            if (description != null) Description = description;
-            return CommandStateResult.Completed(NameCommand);
-        }
+        ///// <summary>
+        ///// Изменить команду на которую ссылается алиас
+        ///// </summary>
+        ///// <param name="TextCommand">Текст новой ссылки на команду</param>
+        ///// <returns></returns>
+        //public CommandStateResult ChangeSourceCommand(TCommand? Command, string TextCommand, string? description)
+        //{
+        //    string name = COMInterpreterBase.ReadNameCommand(TextCommand);
+        //    if (Command == null) return CommandStateResult.FaledCommand(name);
+        //    NameCommand = name;
+        //    MagniteCommand = Command;
+        //    ParametersCommand = COMInterpreterBase.ReadParametersCommand(TextCommand);
+        //    ChangeAbsolutlyParam(Command);
+        //    if (description != null) Description = description;
+        //    return CommandStateResult.Completed(NameCommand);
+        //}
 
-        private void ChangeAbsolutlyParam(TCommand? CommandMagnite)
-        {
-            Parameter[] AbsolutlyParamCommand = CommandMagnite?.Parameters ?? [];
-            if (ParametersCommand.Length == 0) Parameters = AbsolutlyParamCommand;
-            else Parameters = ParametersCommand.Length < AbsolutlyParamCommand.Length ? AbsolutlyParamCommand[ParametersCommand.Length..] : [];
-        }
+        //private void ChangeAbsolutlyParam(TCommand? CommandMagnite)
+        //{
+        //    Parameter[] AbsolutlyParamCommand = CommandMagnite?.Parameters ?? [];
+        //    if (ParametersCommand.Length == 0) Parameters = AbsolutlyParamCommand;
+        //    else Parameters = ParametersCommand.Length < AbsolutlyParamCommand.Length ? AbsolutlyParamCommand[ParametersCommand.Length..] : [];
+        //}
 
+        #region ExecuteCommand
         /// <summary>
         /// Выполнить действие алиаса
         /// </summary>
         /// <param name="CommandViewer">Объект визуализирующий команду</param>
         /// <returns>Результат выполнения</returns>
-        public new async Task<CommandStateResult> ExecuteCommand(TViewer? CommandViewer) =>
-            SourceCommand != null ? await SourceCommand.ExecuteCommand(CommandViewer) :
-            CommandStateResult.FaledCommand(COMInterpreterBase.ReadNameCommand(NameCommand));
+        public override async Task<CommandStateResult> ExecuteCommand(TViewer? CommandViewer) =>
+            await MagniteCommand.ExecuteCommand(CommandViewer);
 
         /// <summary>
         /// Выполнить действие алиаса
@@ -84,13 +88,13 @@ namespace Interpreter.Commands
         /// <param name="Param">Параметры команды</param>
         /// <param name="CommandViewer">Объект визуализирующий команду</param>
         /// <returns>Результат выполнения</returns>
-        public new async Task<CommandStateResult> ExecuteCommand(string[] Param, TViewer? CommandViewer)
+        public override async Task<CommandStateResult> ExecuteCommand(object[] Param, TViewer? CommandViewer)
         {
-            if (SourceCommand == null) return CommandStateResult.FaledCommand(COMInterpreterBase.ReadNameCommand(NameCommand));
             string[] MainParam = new string[Param.Length + ParametersCommand.Length];
             if (ParametersCommand.Length > 0) ParametersCommand.CopyTo(MainParam, 0);
             if (Param.Length > 0) Param.CopyTo(MainParam, ParametersCommand.Length);
-            return await SourceCommand.ExecuteCommand(MainParam, CommandViewer);
+            return await MagniteCommand.ExecuteCommand(MainParam, CommandViewer);
         }
+        #endregion
     }
 }

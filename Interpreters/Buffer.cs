@@ -1,7 +1,7 @@
-﻿namespace Interpreter.Classes
+﻿namespace Interpreter.Interpreters
 {
     /// <summary>
-    /// Буфер консольных команд
+    /// Буфер команд
     /// </summary>
     /// <remarks>
     /// Инициализировать новый буфер команд

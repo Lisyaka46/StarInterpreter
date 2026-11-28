@@ -1,4 +1,4 @@
-﻿namespace Interpreter.Classes
+﻿namespace Interpreter.Commands
 {
     /// <summary>
     /// Конечные результаты выполнения команды
