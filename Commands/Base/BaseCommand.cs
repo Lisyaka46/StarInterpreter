@@ -1,6 +1,5 @@
 ﻿using Interpreter.Enums;
 using Interpreter.Interfaices;
-using InterpreterCommand.Interfaices;
 
 namespace Interpreter.Commands.Base
 {

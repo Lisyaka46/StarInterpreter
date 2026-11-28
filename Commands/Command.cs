@@ -1,7 +1,7 @@
 ﻿using Interpreter.Commands.Base;
 using Interpreter.Enums;
 using Interpreter.Parameters.Base;
-using InterpreterCommand.Interfaices;
+using Interpreter.Interfaices;
 
 namespace Interpreter.Commands
 {

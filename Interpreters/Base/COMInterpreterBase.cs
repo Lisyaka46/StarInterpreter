@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace InterpreterCommand.Classes
+namespace Interpreter.Interpreters.Base
 {
     /// <summary>
     /// Базовый абстрактный класс реализации интерпретатора

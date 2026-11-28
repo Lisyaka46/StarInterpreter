@@ -1,6 +1,5 @@
 ﻿using Interpreter.Commands;
 using Interpreter.Interfaices;
-using InterpreterCommand.Interfaices;
 
 namespace Interpreter
 {

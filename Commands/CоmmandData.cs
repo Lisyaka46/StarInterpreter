@@ -1,9 +1,6 @@
 ﻿using Interpreter.Interfaices;
-using Interpreter.Parameters;
+using Interpreter.Interpreters.Base;
 using Interpreter.Parameters.Base;
-using InterpreterCommand.Classes;
-using InterpreterCommand.Interfaices;
-
 namespace Interpreter.Commands
 {
     /// <summary>
