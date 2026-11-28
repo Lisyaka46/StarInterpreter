@@ -36,7 +36,7 @@ namespace Interpreter.Commands
         /// <param name="SourceMagniteCommand">Команда, на которую ссылается алиас</param>
         /// <param name="SourceLevel">Уровень доступа к команде</param>
         /// <param name="SourceDescription">Описание команды</param>
-        public AliasCommand(string SourceName, string PatternCommand, TCommand SourceMagniteCommand, string? SourceDescription = null) :
+        internal AliasCommand(string SourceName, string PatternCommand, TCommand SourceMagniteCommand, string? SourceDescription = null) :
             base(CommandData.InicializeFromAlias(SourceName, PatternCommand, SourceMagniteCommand, out object[] WritedParameters, SourceDescription),
                 SourceMagniteCommand.Execute)
         {

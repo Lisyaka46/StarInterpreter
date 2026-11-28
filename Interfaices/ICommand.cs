@@ -44,7 +44,7 @@ namespace Interpreter.Interfaices
             if (Data.Parameters is null) return null;
             //else if (!Data.CheckRequiredParameters(SourceParameters))
             //    throw new InvalidOperationException("Невозможно преобразовать параметры не имея все обязательные");
-            object[] MainParameters = new object[SourceParameters.Length < Data.Parameters.Length ? SourceParameters.Length : Data.Parameters.Length];
+            object[] MainParameters = new object[SourceParameters.Length > Data.Parameters.Length ? SourceParameters.Length : Data.Parameters.Length];
             for (int i = 0; i < MainParameters.Length; i++)
             {
                 try
@@ -62,9 +62,10 @@ namespace Interpreter.Interfaices
                 }
                 catch (IndexOutOfRangeException)
                 {
-                    if (Data.Parameters[i].GetType().IsInstanceOfType(typeof(Parameter)))
+                    if (Data.Parameters[i].GetType() == typeof(Parameter))
                         MainParameters[i] = ((Parameter)Data.Parameters[i]).DefValue ?? string.Empty;
-                    else break;
+                    else if (i == 0) return [];
+                    else return MainParameters[..i];
                 }
             }
             return MainParameters;

@@ -8,6 +8,11 @@ namespace Interpreter.Interpreters.Base
     public abstract partial class COMInterpreterBase
     {
         /// <summary>
+        /// Версия интерпретатора и библиотеки
+        /// </summary>
+        public const string Version = "MAIN 0.A.04";
+
+        /// <summary>
         /// Прочитать параметры команды
         /// </summary>
         /// <param name="TextCommand">Читаемая команда</param>
