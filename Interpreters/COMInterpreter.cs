@@ -83,7 +83,7 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>version*</c>
         /// </summary>
-        public static async Task<CommandStateResult> COM_Version(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private static async Task<CommandStateResult> COM_Version(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
         {
             return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name, COMInterpreterBase.Version));
         }
@@ -91,7 +91,7 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>alias_add*</c>
         /// </summary>
-        public async Task<CommandStateResult> COM_AliasAdd(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_AliasAdd(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
         {
             string? Pattern = (string?)Parameters[1];
             if (Pattern is null)
@@ -110,7 +110,7 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>alias_del*</c>
         /// </summary>
-        public async Task<CommandStateResult> COM_AliasDel(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_AliasDel(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
         {
             string AliasName = (string)Parameters[0];
             if (Commands.Remove(AliasName))
@@ -122,7 +122,7 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>master*</c>
         /// </summary>
-        public async Task<CommandStateResult> COM_Master(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_Master(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
         {
             AccessLevel = EnumCommandAccessLevel.Master;
             return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name));
@@ -131,7 +131,7 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>basic*</c>
         /// </summary>
-        public async Task<CommandStateResult> COM_Basic(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_Basic(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
         {
             AccessLevel = EnumCommandAccessLevel.Basic;
             return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name));
