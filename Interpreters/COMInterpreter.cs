@@ -138,7 +138,6 @@ namespace StarInterpreter.Interpreters
         }
         #endregion
 
-        #region Operation on the list commands
         /// <summary>
         /// Получить команду по её имени
         /// </summary>
@@ -155,7 +154,6 @@ namespace StarInterpreter.Interpreters
         /// <returns></returns>
         public IEnumerable<CommandData> CommandWhere(Func<CommandData, bool> Selector) =>
             Commands.Values.Select(i => i.Data).Where(Selector);
-        #endregion
 
         /// <summary>
         /// Добавить команду для использования интерпретатором
@@ -199,34 +197,24 @@ namespace StarInterpreter.Interpreters
         }
 
         /// <summary>
-        /// Найти команду определённого типа<br/>
-        /// </summary>
-        /// <param name="TextCommand">Читаемая команда</param>
-        /// <param name="SourceLevel"></param>
-        private T? SearchCommand<T>(string TextCommand, EnumCommandAccessLevel SourceLevel) where T : ICommand<TViewer>
-        {
-            Commands.TryGetValue(ReadNameCommand(TextCommand), out ICommand<TViewer>? CommandIntepreter);
-            return CommandIntepreter?.GetType() == typeof(T) && SourceLevel <= CommandIntepreter.Level ? (T)CommandIntepreter : default;
-        }
-
-        /// <summary>
         /// Прочитать и выполнить команду
         /// </summary>
-        /// <param name="BufferCommand">Класс буфера команд</param>
         /// <param name="TextCommand">Читаемая команда</param>
         /// <param name="CommandViewer">Объект визуализирующий команду</param>
         public async Task<CommandStateResult> ReadAndExecuteCommand(string TextCommand, TViewer? CommandViewer)
         {
             string NameCommand = ReadNameCommand(TextCommand);
             BufferCommand?.Add(NameCommand);
-            bool CompleteSearch = Commands.TryGetValue(NameCommand, out ICommand<TViewer>? Command);
-            if (!CompleteSearch || Command is null) return CommandStateResult.FaledCommand(NameCommand);
-            else if (Command.Level > AccessLevel) return CommandStateResult.FaledAccessCommand(NameCommand);
-            object[]? Parameters = Command.ConvertParameters(ReadParametersCommand(TextCommand));
-            if (Parameters is not null)
-                return await Command.ExecuteCommand(Parameters, CommandViewer);
-            else
-                return await Command.ExecuteCommand(CommandViewer);
+            if (Commands.TryGetValue(NameCommand, out ICommand<TViewer>? Command))
+            {
+                if (Command.Level > AccessLevel) return CommandStateResult.FaledAccessCommand(NameCommand);
+                object[]? Parameters = Command.ConvertParameters(ReadParametersCommand(TextCommand));
+                if (Parameters is not null)
+                    return await Command.ExecuteCommand(Parameters, CommandViewer);
+                else
+                    return await Command.ExecuteCommand(CommandViewer);
+            }
+            return CommandStateResult.FaledCommand(NameCommand);
         }
     }
 }
