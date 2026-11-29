@@ -44,7 +44,7 @@ namespace StarInterpreter.Interfaices
             if (Data.Parameters is null) return null;
             //else if (!Data.CheckRequiredParameters(SourceParameters))
             //    throw new InvalidOperationException("Невозможно преобразовать параметры не имея все обязательные");
-            object[] MainParameters = new object[SourceParameters.Length > Data.Parameters.Length ? SourceParameters.Length : Data.Parameters.Length];
+            object[] MainParameters = new object[Data.Parameters.Length];
             for (int i = 0; i < MainParameters.Length; i++)
             {
                 try
