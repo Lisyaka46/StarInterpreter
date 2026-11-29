@@ -264,7 +264,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="8DL-88XRQ0YHoD6h0Jdw" name="CORE">
-    <mxGraphModel dx="1971" dy="1974" grid="0" gridSize="10" guides="0" tooltips="1" connect="0" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="276" dy="1191" grid="0" gridSize="10" guides="0" tooltips="1" connect="0" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -278,7 +278,7 @@
           <mxGeometry x="990" y="210" width="290" height="140" as="geometry" />
         </mxCell>
         <mxCell id="Yh3GkCrEUMYY_06uZeHy-40" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;fillColor=none;strokeWidth=4;dashed=1;perimeterSpacing=0;arcSize=0;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" parent="1" vertex="1">
-          <mxGeometry x="2070" y="520" width="270" height="190" as="geometry" />
+          <mxGeometry x="2070" y="520" width="270" height="264" as="geometry" />
         </mxCell>
         <mxCell id="Yh3GkCrEUMYY_06uZeHy-31" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;fillColor=none;strokeWidth=4;dashed=1;perimeterSpacing=0;arcSize=0;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" parent="1" vertex="1">
           <mxGeometry x="630" y="120" width="310" height="220" as="geometry" />
@@ -481,6 +481,43 @@
         </mxCell>
         <mxCell id="Yh3GkCrEUMYY_06uZeHy-80" value="ExecuteCom&amp;lt;TViewer&amp;gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Lucida Console;fontSize=16;labelBackgroundColor=light-dark(default, #9999ff);fillStyle=solid;strokeWidth=3;align=center;verticalAlign=middle;resizable=0;movable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" parent="1" vertex="1">
           <mxGeometry x="670" y="-40" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;fillColor=none;strokeWidth=4;dashed=1;perimeterSpacing=0;arcSize=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1574" y="-556" width="475" height="329" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-2" value="PrefixTrieNode&lt;T&gt;" style="rounded=1;whiteSpace=wrap;fontSize=16;fontColor=#ffffff;fontFamily=Lucida Console;strokeWidth=3;strokeColor=#432D57;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#76608a;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="-432" width="195" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-3" value="PrefixTrie&lt;T&gt;" style="rounded=1;whiteSpace=wrap;fontSize=16;fontColor=#ffffff;fontFamily=Lucida Console;strokeWidth=3;strokeColor=#432D57;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#76608a;" vertex="1" parent="1">
+          <mxGeometry x="1594" y="-528" width="165" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-4" value="StarInterpreter.Data.Tries" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Lucida Console;fontSize=16;fontColor=default;labelBackgroundColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1568" y="-586" width="261" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-11" style="edgeStyle=orthogonalEdgeStyle;shape=connector;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=1 1;strokeColor=#FFFF00;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=none;labelBackgroundColor=default;resizable=0;endArrow=block;endFill=0;endSize=20;movable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" edge="1" parent="1" source="CXDotLAIZrjJPxbVt8RA-5" target="CXDotLAIZrjJPxbVt8RA-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2447" y="736" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-5" value="... where T" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Lucida Console;fontSize=16;fontColor=#FFFF33;labelBackgroundColor=none;labelBorderColor=none;strokeColor=#FFFF00;dashed=1;dashPattern=1 2;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="2382" y="637" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-10" value="IElementPrefixTrie" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Lucida Console;fontSize=16;labelBackgroundColor=light-dark(default, #9999ff);fillStyle=solid;fillColor=#a0522d;strokeColor=#6D1F00;strokeWidth=3;align=center;verticalAlign=middle;fontColor=#ffffff;resizable=0;movable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="2114" y="708" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-12" value="internal" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Lucida Console;fontSize=11;fontColor=#3333FF;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="812" y="-401" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-13" value="internal" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Lucida Console;fontSize=11;fontColor=#3333FF;labelBackgroundColor=none;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="2110" y="688" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-14" value="internal" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Lucida Console;fontSize=11;fontColor=#3333FF;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1594" y="-547" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="CXDotLAIZrjJPxbVt8RA-15" value="internal" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Lucida Console;fontSize=11;fontColor=#3333FF;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1594" y="-451" width="60" height="20" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
