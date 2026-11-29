@@ -1,4 +1,4 @@
-﻿namespace Interpreter.Interpreters
+﻿namespace StarInterpreter.Interpreters
 {
     /// <summary>
     /// Буфер команд

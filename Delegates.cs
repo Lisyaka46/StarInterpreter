@@ -1,7 +1,7 @@
-﻿using Interpreter.Commands;
-using Interpreter.Interfaices;
+﻿using StarInterpreter.Commands;
+using StarInterpreter.Interfaices;
 
-namespace Interpreter
+namespace StarInterpreter
 {
     /// <summary>
     /// Делегат события выполнения команды

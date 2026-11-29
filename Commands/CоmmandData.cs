@@ -1,7 +1,7 @@
-﻿using Interpreter.Interfaices;
-using Interpreter.Interpreters.Base;
-using Interpreter.Parameters.Base;
-namespace Interpreter.Commands
+﻿using StarInterpreter.Interfaices;
+using StarInterpreter.Interpreters.Base;
+using StarInterpreter.Parameters.Base;
+namespace StarInterpreter.Commands
 {
     /// <summary>
     /// Структура данных команды

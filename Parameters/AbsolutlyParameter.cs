@@ -1,6 +1,6 @@
-﻿using Interpreter.Parameters.Base;
+﻿using StarInterpreter.Parameters.Base;
 
-namespace Interpreter.Parameters
+namespace StarInterpreter.Parameters
 {
     /// <summary>
     /// <b>ОБЯЗАТЕЛЬНЫЙ</b> параметр

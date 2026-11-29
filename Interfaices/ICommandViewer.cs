@@ -1,4 +1,4 @@
-﻿namespace Interpreter.Interfaices
+﻿namespace StarInterpreter.Interfaices
 {
     /// <summary>
     /// Интерфейс объекта визуализирования команды

@@ -1,8 +1,8 @@
-﻿using Interpreter.Commands;
-using Interpreter.Enums;
-using Interpreter.Parameters;
+﻿using StarInterpreter.Commands;
+using StarInterpreter.Enums;
+using StarInterpreter.Parameters;
 
-namespace Interpreter.Interfaices
+namespace StarInterpreter.Interfaices
 {
     public interface ICommand<TViewer> where TViewer : ICommandViewer
     {

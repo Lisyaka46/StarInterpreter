@@ -1,7 +1,7 @@
-﻿using Interpreter.Enums;
-using Interpreter.Interfaices;
+﻿using StarInterpreter.Enums;
+using StarInterpreter.Interfaices;
 
-namespace Interpreter.Commands.Base
+namespace StarInterpreter.Commands.Base
 {
     /// <summary>
     /// <b>БАЗОВЫЙ</b> объект команды

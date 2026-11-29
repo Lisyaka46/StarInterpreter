@@ -1,8 +1,8 @@
-﻿using Interpreter.Commands.Base;
-using Interpreter.Interfaices;
-using Interpreter.Interpreters.Base;
+﻿using StarInterpreter.Commands.Base;
+using StarInterpreter.Interfaices;
+using StarInterpreter.Interpreters.Base;
 
-namespace Interpreter.Commands
+namespace StarInterpreter.Commands
 {
     /// <summary>
     /// Класс алиаса команды<br/>

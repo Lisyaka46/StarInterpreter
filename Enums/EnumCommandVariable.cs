@@ -1,4 +1,4 @@
-﻿namespace Interpreter.Enums
+﻿namespace StarInterpreter.Enums
 {
     /// <summary>
     /// Перечисление вариаций команд

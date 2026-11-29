@@ -1,10 +1,10 @@
-﻿using Interpreter.Commands;
-using Interpreter.Enums;
-using Interpreter.Interfaices;
-using Interpreter.Interpreters.Base;
-using Interpreter.Parameters;
+﻿using StarInterpreter.Commands;
+using StarInterpreter.Enums;
+using StarInterpreter.Interfaices;
+using StarInterpreter.Interpreters.Base;
+using StarInterpreter.Parameters;
 
-namespace Interpreter.Interpreters
+namespace StarInterpreter.Interpreters
 {
     public class COMInterpreter<TViewer> : COMInterpreterBase where TViewer : ICommandViewer
     {

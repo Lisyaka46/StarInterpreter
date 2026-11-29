@@ -1,4 +1,4 @@
-﻿namespace Interpreter.Commands
+﻿namespace StarInterpreter.Commands
 {
     /// <summary>
     /// Конечные результаты выполнения команды

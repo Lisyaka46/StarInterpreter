@@ -1,4 +1,4 @@
-﻿namespace Interpreter.Enums
+﻿namespace StarInterpreter.Enums
 {
     /// <summary>
     /// Уровни доступа выполнения команды

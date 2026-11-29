@@ -1,4 +1,4 @@
-﻿namespace Interpreter.Parameters.Base
+﻿namespace StarInterpreter.Parameters.Base
 {
     /// <summary>
     /// Интерфейс общего параметра

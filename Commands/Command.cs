@@ -1,9 +1,9 @@
-﻿using Interpreter.Commands.Base;
-using Interpreter.Enums;
-using Interpreter.Parameters.Base;
-using Interpreter.Interfaices;
+﻿using StarInterpreter.Commands.Base;
+using StarInterpreter.Enums;
+using StarInterpreter.Parameters.Base;
+using StarInterpreter.Interfaices;
 
-namespace Interpreter.Commands
+namespace StarInterpreter.Commands
 {
     /// <summary>
     /// Консольная команда
