@@ -1,4 +1,5 @@
 ﻿using StarInterpreter.Commands;
+using StarInterpreter.Data.Tries;
 using StarInterpreter.Enums;
 using StarInterpreter.Interfaices;
 using StarInterpreter.Interpreters.Base;
@@ -12,6 +13,11 @@ namespace StarInterpreter.Interpreters
         /// Словарь команд доступных для использования интерпретатором
         /// </summary>
         private Dictionary<string, ICommand<TViewer>> Commands;
+
+        /// <summary>
+        /// Префиксное дерево данных команд и алиасов
+        /// </summary>
+        private PrefixTrie<CommandData> PrefixTrieCommandData;
 
         /// <summary>
         /// Количество команд
@@ -45,6 +51,7 @@ namespace StarInterpreter.Interpreters
         public COMInterpreter()
         {
             Commands = [];
+            PrefixTrieCommandData = new();
 
             Commands.TryAdd("version", new Command<TViewer>("version", COM_Version,
                 SourceLevel: EnumCommandAccessLevel.LowLevel,
@@ -101,7 +108,7 @@ namespace StarInterpreter.Interpreters
             if (FoundCommand is null)
                 return await Task.FromResult(CommandStateResult.Failed(Command.Data.Name,
                     "Команда для алиаса, по паттерну, не найдена!"));
-            if (AddAliasCommand((string)Parameters[0], Pattern, (string)Parameters[2], FoundCommand))
+            if (await AddAliasCommand((string)Parameters[0], Pattern, (string)Parameters[2], FoundCommand))
                 return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name, "Алиас добавлен успешно!"));
             else
                 return await Task.FromResult(CommandStateResult.Failed(Command.Data.Name, "Не удалось добавить алиас - Такой алиас уже существует!"));
@@ -113,8 +120,10 @@ namespace StarInterpreter.Interpreters
         private async Task<CommandStateResult> COM_AliasDel(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
         {
             string AliasName = (string)Parameters[0];
-            if (Commands.Remove(AliasName))
+            if (await DeleteAliasCommand(AliasName))
+            {
                 return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name, $"Алиас \"{AliasName}\" удалён успешно!"));
+            }
             else
                 return await Task.FromResult(CommandStateResult.Failed(Command.Data.Name, "Не удалось удалить алиас - Алиас не найден!"));
         }
@@ -148,12 +157,15 @@ namespace StarInterpreter.Interpreters
             Commands.TryGetValue(NameCommand, out ICommand<TViewer>? value) && SourceLevel <= value.Level ? value : null;
 
         /// <summary>
-        /// Перевести все элементы команд интерпретатора по определённому условному выделению элементов
+        /// Перевести все элементы данных команд интерпретатора по определённому префиксу
         /// </summary>
-        /// <param name="Selector">Функция выделения</param>
+        /// <param name="Prefix">Префикс команды</param>
         /// <returns></returns>
-        public IEnumerable<CommandData> CommandWhere(Func<CommandData, bool> Selector) =>
-            Commands.Values.Select(i => i.Data).Where(Selector);
+        public IEnumerable<CommandData> CommandWhereFromPrefix(string Prefix)
+        {
+            if (Prefix.Length == 0 || Prefix.Contains('*')) return [];
+            return PrefixTrieCommandData.Search(Prefix);
+        }
 
         /// <summary>
         /// Добавить команду для использования интерпретатором
@@ -162,7 +174,12 @@ namespace StarInterpreter.Interpreters
         /// <returns>Состояние, добавилась или нет команда</returns>
         public bool AddCommand(Command<TViewer> Command)
         {
-            return Commands.TryAdd(Command.Data.Name, Command);
+            if (Commands.TryAdd(Command.Data.Name, Command))
+            {
+                PrefixTrieCommandData.Insert(Command.Data);
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -171,12 +188,43 @@ namespace StarInterpreter.Interpreters
         /// <param name="Name">Имя алиаса</param>
         /// <param name="PatternCommand">Исполняемая команда алиаса</param>
         /// <param name="Description">Описание алиаса</param>
-        /// <param name="SourceLevel">Уровень доступа к исполняемой команде и алиасу</param>
         /// <returns>Состояние, добавилась или нет команда</returns>
-        public bool AddAliasCommand(string Name, string PatternCommand, string Description, ICommand<TViewer> SourceCommand)
+        public async Task<bool> AddAliasCommand(string Name, string PatternCommand, string Description, ICommand<TViewer> SourceCommand)
         {
             AliasCommand<ICommand<TViewer>, TViewer> SourceAlias = new(Name, PatternCommand, SourceCommand, Description);
-            return Commands.TryAdd(SourceAlias.Data.Name, SourceAlias);
+            if (Commands.TryAdd(SourceAlias.Data.Name, SourceAlias))
+            {
+                PrefixTrieCommandData.Insert(SourceAlias.Data);
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Добавить алиас на команду
+        /// </summary>
+        /// <param name="Name">Имя алиаса</param>
+        /// <param name="PatternCommand">Исполняемая команда алиаса</param>
+        /// <param name="Description">Описание алиаса</param>
+        /// <returns>Состояние, добавилась или нет команда</returns>
+        public async Task<bool> DeleteAliasCommand(string Name)
+        {
+            IEnumerable<CommandData> SearchingCommands = PrefixTrieCommandData.Search(Name);
+            if (SearchingCommands.Count() == 1)
+            {
+                CommandData Current = SearchingCommands.GetEnumerator().Current;
+                if (Current.IsAlias)
+                {
+                    if (Commands.Remove(Name))
+                    {
+                        PrefixTrieCommandData.Remove(Name);
+                        return true;
+                    }
+                }
+                else
+                    throw new InvalidOperationException("Невозможно удалить управляемую команду из интерпретатора");
+            }
+            return false;
         }
 
         /// <summary>

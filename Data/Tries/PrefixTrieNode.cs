@@ -19,9 +19,9 @@ namespace StarInterpreter.Data.Tries
         public T? Data;
 
         /// <summary>
-        /// Состояние указывающее на значение конечной ноды для текущей
+        /// Состояние указывающее что текущая нода является самой нижней в дереве
         /// </summary>
-        public bool IsEndNode => Childs.Count == 0;
+        public bool IsLeaf => Childs.Count == 0;
 
         /// <summary>
         /// Инициализировать ноду для дерева

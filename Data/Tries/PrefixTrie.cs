@@ -32,7 +32,7 @@ namespace StarInterpreter.Data.Tries
             PrefixTrieNode<T> CurrentNode = RootNode;
             foreach (char Symbol in Element.Name.ToLowerInvariant())
             {
-                if (RootNode.Childs.TryGetValue(Symbol, out PrefixTrieNode<T>? NextNode))
+                if (CurrentNode.Childs.TryGetValue(Symbol, out PrefixTrieNode<T>? NextNode))
                 {
                     CurrentNode = NextNode;
                     continue;
@@ -40,7 +40,7 @@ namespace StarInterpreter.Data.Tries
                 else
                 {
                     NextNode = new PrefixTrieNode<T>();
-                    RootNode.Childs.Add(Symbol, NextNode);
+                    CurrentNode.Childs.Add(Symbol, NextNode);
                 }
                 CurrentNode = NextNode;
             }
@@ -72,12 +72,48 @@ namespace StarInterpreter.Data.Tries
         }
 
         /// <summary>
+        /// Удалить элемент из префиксного дерева по его имени
+        /// </summary>
+        /// <param name="Name">Имя элемента</param>
+        public bool Remove(string Name)
+        {
+            if (Name.Length == 0) return false;
+            return Remove(RootNode, Name.ToLowerInvariant(), 0);
+        }
+
+        /// <summary>
+        /// Произвести удаление от определённой ноды, рекурсивно проводя поиск вглубь
+        /// </summary>
+        /// <param name="CurrentNode">Начальная нода удаления</param>
+        /// <param name="Name">Имя удаляемого элемента</param>
+        /// <param name="Index">Индекс выделенного символа имени</param>
+        private static bool Remove(PrefixTrieNode<T> CurrentNode, string Name, int Index)
+        {
+            if (Index == Name.Length)
+            {
+                if (CurrentNode.Data is null) return false;
+                CurrentNode.Data = default;
+                return true;
+            }
+
+            char Symbol = Name[Index];
+            if (!CurrentNode.Childs.TryGetValue(Symbol, out PrefixTrieNode<T>? NextNode)) return false;
+            bool IsRemoved = Remove(NextNode, Name, Index + 1);
+
+            if (IsRemoved && NextNode.IsLeaf && NextNode.Data is null)
+                CurrentNode.Childs.Remove(Symbol);
+
+            return IsRemoved;
+        }
+
+        /// <summary>
         /// Рекурсивный сбор всех элементов из узла и его дочерних узлов
         /// </summary>
         private static void CollectAll(PrefixTrieNode<T> SourceNode, List<T> FromCollect)
         {
-            if (SourceNode.IsEndNode && SourceNode.Data is not null)
+            if (SourceNode.Data is not null)
                 FromCollect.Add(SourceNode.Data);
+            if (SourceNode.IsLeaf) return;
 
             foreach (var child in SourceNode.Childs.Values)
                 CollectAll(child, FromCollect);

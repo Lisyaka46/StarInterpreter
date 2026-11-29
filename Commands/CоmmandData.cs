@@ -6,7 +6,7 @@ namespace StarInterpreter.Commands
     /// <summary>
     /// Структура данных команды
     /// </summary>
-    public struct CommandData
+    public class CommandData : IElementPrefixTrie
     {
         /// <summary>
         /// Имя команды
@@ -31,7 +31,7 @@ namespace StarInterpreter.Commands
         /// <summary>
         /// Состояние данной команды от алиаса
         /// </summary>
-        public readonly bool IsAlias => SourceIsAlias;
+        public bool IsAlias => SourceIsAlias;
 
         /// <summary>
         /// Инициализировать данные о команде
@@ -83,7 +83,7 @@ namespace StarInterpreter.Commands
         /// </summary>
         /// <param name="WritingParameters">Все написанные параметры</param>
         /// <returns>Совпадает правилу или нет</returns>
-        public readonly bool CheckRequiredParameters(object[] WritingParameters)
+        public bool CheckRequiredParameters(object[] WritingParameters)
         {
             if (Parameters is null) return true;
             int CountAbsolutlyParameters = Parameters.Count(i => i.Absolutly);
