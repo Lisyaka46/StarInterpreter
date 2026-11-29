@@ -53,19 +53,19 @@ namespace StarInterpreter.Interpreters
             Commands = [];
             PrefixTrieCommandData = new();
 
-            Commands.TryAdd("version", new Command<TViewer>("version", COM_Version,
+            AddCommand(new Command<TViewer>("version", COM_Version,
                 SourceLevel: EnumCommandAccessLevel.LowLevel,
                 SourceDescription: "Отображает установленную версию интерпретатора"));
 
-            Commands.TryAdd("master", new Command<TViewer>("master", COM_Master,
+            AddCommand(new Command<TViewer>("master", COM_Master,
                 SourceLevel: EnumCommandAccessLevel.Basic,
                 SourceDescription: "Повышает уровень доступа текущего интерпретатора"));
 
-            Commands.TryAdd("basic", new Command<TViewer>("basic", COM_Basic,
+            AddCommand(new Command<TViewer>("basic", COM_Basic,
                 SourceLevel: EnumCommandAccessLevel.Master,
                 SourceDescription: "Понижает уровень доступа текущего интерпретатора"));
 
-            Commands.TryAdd("alias_add", new Command<TViewer>("alias_add", COM_AliasAdd,
+            AddCommand(new Command<TViewer>("alias_add", COM_AliasAdd,
                 SourceParameters:
                 [
                     new AbsolutlyParameter("AliasName", typeof(string)),
@@ -75,7 +75,7 @@ namespace StarInterpreter.Interpreters
                 SourceLevel: EnumCommandAccessLevel.LowLevel,
                 SourceDescription: "Добавляет алиас на команду"));
 
-            Commands.TryAdd("alias_del", new Command<TViewer>("alias_del", COM_AliasDel,
+            AddCommand(new Command<TViewer>("alias_del", COM_AliasDel,
                 SourceParameters:
                 [
                     new AbsolutlyParameter("AliasName", typeof(string)),
@@ -209,11 +209,9 @@ namespace StarInterpreter.Interpreters
         /// <returns>Состояние, добавилась или нет команда</returns>
         public async Task<bool> DeleteAliasCommand(string Name)
         {
-            IEnumerable<CommandData> SearchingCommands = PrefixTrieCommandData.Search(Name);
-            if (SearchingCommands.Count() == 1)
+            if (Commands.TryGetValue(Name, out ICommand<TViewer>? DelCom))
             {
-                CommandData Current = SearchingCommands.GetEnumerator().Current;
-                if (Current.IsAlias)
+                if (DelCom.Data.IsAlias)
                 {
                     if (Commands.Remove(Name))
                     {
