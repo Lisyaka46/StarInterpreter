@@ -39,10 +39,10 @@ namespace StarInterpreter.Interpreters
         /// </summary>
         public string PrefixAccesLevel => AccessLevel switch
         {
-            EnumCommandAccessLevel.LowLevel => "_>",
-            EnumCommandAccessLevel.Basic => ">",
-            EnumCommandAccessLevel.Master => "!>",
-            _ => "?>"
+            EnumCommandAccessLevel.LowLevel => "low >",
+            EnumCommandAccessLevel.Basic => "basic >",
+            EnumCommandAccessLevel.Master => "maser >",
+            _ => "? >"
         };
 
         /// <summary>
