@@ -52,7 +52,7 @@ namespace StarInterpreter.Commands
             else if (Data.Parameters is null)
             {
                 IsExecutableCommand = true;
-                CommandStateResult Result = await Execute.Invoke(this, [], CommandViewer);
+                CommandStateResult Result = await Execute.Invoke(Data, [], CommandViewer);
                 CloseAsyncOperation();
                 IsExecutableCommand = false;
                 return Result;
@@ -72,7 +72,7 @@ namespace StarInterpreter.Commands
             else if (!Data.CheckRequiredParameters(Param)) return CommandStateResult.FaledParameteres(Data.Name);
             
             IsExecutableCommand = true;
-            CommandStateResult Result = await Execute.Invoke(this, Param, CommandViewer);
+            CommandStateResult Result = await Execute.Invoke(Data, Param, CommandViewer);
             CloseAsyncOperation();
             IsExecutableCommand = false;
             return Result;

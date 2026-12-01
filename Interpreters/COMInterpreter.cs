@@ -41,7 +41,7 @@ namespace StarInterpreter.Interpreters
         {
             EnumCommandAccessLevel.LowLevel => "low >",
             EnumCommandAccessLevel.Basic => "basic >",
-            EnumCommandAccessLevel.Master => "maser >",
+            EnumCommandAccessLevel.Master => "master >",
             _ => "? >"
         };
 
@@ -90,60 +90,60 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>version*</c>
         /// </summary>
-        private static async Task<CommandStateResult> COM_Version(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private static async Task<CommandStateResult> COM_Version(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
-            return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name, COMInterpreterBase.Version));
+            return await Task.FromResult(CommandStateResult.Completed(SourceData.Name, COMInterpreterBase.Version));
         }
 
         /// <summary>
         /// Функция исполнения встроенной команды <c>alias_add*</c>
         /// </summary>
-        private async Task<CommandStateResult> COM_AliasAdd(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_AliasAdd(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
             string? Pattern = (string?)Parameters[1];
             if (Pattern is null)
-                return await Task.FromResult(CommandStateResult.Failed(Command.Data.Name,
+                return await Task.FromResult(CommandStateResult.Failed(SourceData.Name,
                     "Паттерн команды для алиаса не соответствует ожидаемому формату!"));
             ICommand<TViewer>? FoundCommand = SearchCommand(Pattern);
             if (FoundCommand is null)
-                return await Task.FromResult(CommandStateResult.Failed(Command.Data.Name,
+                return await Task.FromResult(CommandStateResult.Failed(SourceData.Name,
                     "Команда для алиаса, по паттерну, не найдена!"));
             if (await AddAliasCommand((string)Parameters[0], Pattern, (string)Parameters[2], FoundCommand))
-                return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name, "Алиас добавлен успешно!"));
+                return await Task.FromResult(CommandStateResult.Completed(SourceData.Name, "Алиас добавлен успешно!"));
             else
-                return await Task.FromResult(CommandStateResult.Failed(Command.Data.Name, "Не удалось добавить алиас - Такой алиас уже существует!"));
+                return await Task.FromResult(CommandStateResult.Failed(SourceData.Name, "Не удалось добавить алиас - Такой алиас уже существует!"));
         }
 
         /// <summary>
         /// Функция исполнения встроенной команды <c>alias_del*</c>
         /// </summary>
-        private async Task<CommandStateResult> COM_AliasDel(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_AliasDel(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
             string AliasName = (string)Parameters[0];
             if (await DeleteAliasCommand(AliasName))
             {
-                return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name, $"Алиас \"{AliasName}\" удалён успешно!"));
+                return await Task.FromResult(CommandStateResult.Completed(SourceData.Name, $"Алиас \"{AliasName}\" удалён успешно!"));
             }
             else
-                return await Task.FromResult(CommandStateResult.Failed(Command.Data.Name, "Не удалось удалить алиас - Алиас не найден!"));
+                return await Task.FromResult(CommandStateResult.Failed(SourceData.Name, "Не удалось удалить алиас - Алиас не найден!"));
         }
 
         /// <summary>
         /// Функция исполнения встроенной команды <c>master*</c>
         /// </summary>
-        private async Task<CommandStateResult> COM_Master(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_Master(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
             AccessLevel = EnumCommandAccessLevel.Master;
-            return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name));
+            return await Task.FromResult(CommandStateResult.Completed(SourceData.Name));
         }
 
         /// <summary>
         /// Функция исполнения встроенной команды <c>basic*</c>
         /// </summary>
-        private async Task<CommandStateResult> COM_Basic(ICommand<TViewer> Command, object[] Parameters, TViewer? CommandViewer)
+        private async Task<CommandStateResult> COM_Basic(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
             AccessLevel = EnumCommandAccessLevel.Basic;
-            return await Task.FromResult(CommandStateResult.Completed(Command.Data.Name));
+            return await Task.FromResult(CommandStateResult.Completed(SourceData.Name));
         }
         #endregion
 
