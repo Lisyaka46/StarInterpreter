@@ -1,4 +1,5 @@
-# Star <img src="Resources/GitHub/Star.svg" width="23" height="23" alt="star"> Interpreter [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+# Star <img src="Resources/GitHub/Star.svg" width="23" height="23" alt="star"> Interpreter
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/StarInterpreter.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/StarInterpreter/)
 [![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_Channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel)<br>
 Библиотека предоставляет работу над командами через интерпретатор <br>
 Интерпретатор представляет собой объект, содержащий словарь общих команд, которые можно исполнить програмно, так и через строку. <br>
