@@ -53,6 +53,7 @@ namespace StarInterpreter.Interpreters
             Commands = [];
             PrefixTrieCommandData = new();
 
+            #region Install Commands
             AddCommand(new Command<TViewer>("version", COM_Version,
                 SourceLevel: EnumCommandAccessLevel.LowLevel,
                 SourceDescription: "Отображает установленную версию интерпретатора"));
@@ -82,6 +83,7 @@ namespace StarInterpreter.Interpreters
                 ],
                 SourceLevel: EnumCommandAccessLevel.LowLevel,
                 SourceDescription: "Удаляет созданный алиас на команду"));
+            #endregion
 
             AccessLevel = EnumCommandAccessLevel.Basic;
         }
@@ -90,9 +92,9 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>version*</c>
         /// </summary>
-        private static async Task<CommandStateResult> COM_Version(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
+        private static Task<CommandStateResult> COM_Version(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
-            return await Task.FromResult(CommandStateResult.Completed(SourceData.Name, COMInterpreterBase.Version));
+            return Task.FromResult(CommandStateResult.Completed(SourceData.Name, COMInterpreterBase.Version));
         }
 
         /// <summary>
@@ -131,19 +133,19 @@ namespace StarInterpreter.Interpreters
         /// <summary>
         /// Функция исполнения встроенной команды <c>master*</c>
         /// </summary>
-        private async Task<CommandStateResult> COM_Master(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
+        private Task<CommandStateResult> COM_Master(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
             AccessLevel = EnumCommandAccessLevel.Master;
-            return await Task.FromResult(CommandStateResult.Completed(SourceData.Name));
+            return Task.FromResult(CommandStateResult.Completed(SourceData.Name));
         }
 
         /// <summary>
         /// Функция исполнения встроенной команды <c>basic*</c>
         /// </summary>
-        private async Task<CommandStateResult> COM_Basic(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
+        private Task<CommandStateResult> COM_Basic(CommandData SourceData, object[] Parameters, TViewer? CommandViewer)
         {
             AccessLevel = EnumCommandAccessLevel.Basic;
-            return await Task.FromResult(CommandStateResult.Completed(SourceData.Name));
+            return Task.FromResult(CommandStateResult.Completed(SourceData.Name));
         }
         #endregion
 
