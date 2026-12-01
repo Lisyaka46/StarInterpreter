@@ -1,40 +1,46 @@
-name: Publish to NuGet
+name: Publish NuGet Package
 
-# Запуск при создании релиза или вручную
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
-
-# Разрешения для OIDC (Trusted Publishing)
-permissions:
-  id-token: write
-  contents: read
+  push:
+    tags:
+      - 'v*' # Запускать только при создании тега версии (например, v1.0.0)
+  workflow_dispatch: # Позволяет запускать вручную из вкладки Actions
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest # Используем Linux, так как нам не нужен WPF-дизайнер
+    permissions:
+      id-token: write # ОБЯЗАТЕЛЬНО для Trusted Publishing
+      contents: read
+
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    - name: Checkout repository
+      uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x' # Укажи версию .NET, под которую собираешь
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x' # Укажите вашу версию .NET (8.0, 9.0 и т.д.)
 
-      - name: Restore dependencies
-        run: dotnet restore
+    - name: Restore dependencies
+      run: dotnet restore
 
-      - name: Build and Pack
-        run: dotnet pack -c Release -o ./nupkgs --no-restore
-        # Убедись, что в .csproj указана правильная версия пакета (<Version>1.0.0</Version>)
+    - name: Build and Pack
+      run: dotnet pack --configuration Release --no-restore
 
-      - name: Push to NuGet
-        uses: nuget/push@v1
-        with:
-          # Для Trusted Publishing API-ключ не нужен!
-          # Действие само обменяет OIDC токен GitHub на временный токен NuGet.
-          api-key: '' 
-          # Если действие ругается на пустой ключ, можно просто убрать эту строку,
-          # но в v1 лучше оставить пустую строку или следовать актуальной доке действия.
+    # Получение временного ключа NuGet (Trusted Publishing)
+    - name: NuGet login (OIDC → temp API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        # ВАЖНО: Это имя вашего профиля на nuget.org (НЕ email!)
+        # Создайте секрет NUGET_USER в настройках репозитория GitHub
+        user: ${{ secrets.NUGET_USER }}
+
+    # Публикация пакета
+    - name: Push NuGet package
+      run: |
+        # Ищем все файлы .nupkg в папке bin/Release и отправляем их
+        dotnet nuget push "**/bin/Release/*.nupkg" \
+          --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+          --source https://api.nuget.org/v3/index.json
