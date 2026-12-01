@@ -8,6 +8,19 @@
     <Platforms>x64</Platforms>
     <Configurations>Debug;Release</Configurations>
 	<PrivateAssets>all</PrivateAssets>
+	<PackageId>StarInterpreter</PackageId>
+	<!-- Должно совпадать с Glob Pattern в NuGet -->
+	<Version>1.0.0</Version>
+	<Authors>Lisyaka46</Authors>
+	<Copyright>Copyright (c) 2026 Lisyaka46</Copyright>
+	<Description>Библиотека интерпретатора, основаный на "Команда* Параметр".</Description>
+
+	<!-- Иконка, которую мы делали ранее -->
+	<PackageIcon>Icon.png</PackageIcon>
+	<PackageReadmeFile>README.md</PackageReadmeFile>
+
+	<RepositoryUrl>https://github.com/Lisyaka46/StarInterpreter</RepositoryUrl>
+	<RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
 </Project>
