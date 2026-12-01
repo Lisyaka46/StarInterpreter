@@ -1,0 +1,40 @@
+name: Publish to NuGet
+
+# Запуск при создании релиза или вручную
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# Разрешения для OIDC (Trusted Publishing)
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x' # Укажи версию .NET, под которую собираешь
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build and Pack
+        run: dotnet pack -c Release -o ./nupkgs --no-restore
+        # Убедись, что в .csproj указана правильная версия пакета (<Version>1.0.0</Version>)
+
+      - name: Push to NuGet
+        uses: nuget/push@v1
+        with:
+          # Для Trusted Publishing API-ключ не нужен!
+          # Действие само обменяет OIDC токен GitHub на временный токен NuGet.
+          api-key: '' 
+          # Если действие ругается на пустой ключ, можно просто убрать эту строку,
+          # но в v1 лучше оставить пустую строку или следовать актуальной доке действия.
