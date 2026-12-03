@@ -1,4 +1,4 @@
-# Star ![Logo](Resources/GitHub/Star.svg) Interpreter
+# Star ![Логотип пакета](https://cdn.jsdelivr.net/gh/lisyaka46/StarInterpreter@master/Resources/GitHub/Star.svg) Interpreter
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/StarInterpreter.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/StarInterpreter/)  
 [![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_Channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel)  
 Библиотека предоставляет работу над командами через интерпретатор  
